@@ -93,6 +93,10 @@ To evaluate a trained arm policy, copy `scripts/eval_policy.py` into `IsaacLab/s
 
 Real Isaac RTX render in NVIDIA's Simple Room (Isaac Sim 4.5 assets, credit NVIDIA). The motion is scripted, with no learning. The run timed out, so the clip is partial: it ends while the arm is still working on the cubes and the stack is not finished.
 
+<p align="center"><img src="docs/franka_table_orbit.gif" alt="A slow camera orbit around a Franka arm standing on a table with coloured blocks in an Isaac Sim room" width="60%"/></p>
+
+Franka on a plain box table with coloured blocks, in the same Isaac RTX room (NVIDIA assets, credit NVIDIA). The arm is posed and does not move: only the camera circles it, so this is a picture of the robot and scene, not a task.
+
 ### 4.2 Trained arms
 
 Isaac Lab stock tasks, rsl_rl PPO, 1024 training environments, one seed. Evaluation: the `Play` version of each task, 256 environments, 1500 steps (`scripts/eval_policy.py`), reading metrics only on steps where an episode ended.
