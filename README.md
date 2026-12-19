@@ -93,11 +93,25 @@ Isaac Lab stock tasks, rsl_rl PPO, 1024 training environments, one seed. Evaluat
 | Franka lift cube (`Isaac-Lift-Cube-Franka-v0`) | 300 | The cube is lifted (lifting reward 4.27) but ends **0.50 m** from its goal on average, so goal tracking is weak. About a quarter of episode ends are drops (0.61 drop terminations against 1.77 time-outs per reset step). |
 | Franka open drawer (`Isaac-Open-Drawer-Franka-v0`) | 300 | **No success rate available**: the task only logs reward terms. The handle approach term is 3.96 and the open-drawer bonus 5.61, which are reward units, not a fraction of drawers opened. |
 
+<p align="center"><img src="docs/franka_lift_close.gif" alt="Franka lift cube policy, camera following the hand" width="60%"/></p>
+
+Franka lift cube (`Isaac-Lift-Cube-Franka-Play-v0`, checkpoint `model_299`), close view that follows the hand. The camera swings near the end and the clip may include an environment reset.
+
 These runs are short (the stock tasks are normally trained much longer), so read them as a floor. The reward values are per-episode sums from Isaac Lab, not probabilities.
 
 <p align="center"><img src="docs/training_curves.png" alt="Mean training reward per iteration for each run" width="760"></p>
 
 Training curves (`scripts/plot_training_curves.py`). Cassie, Go2 rough and Franka lift cube are still rising at the last iteration, so they are undertrained; UR10 reach falls in its last few iterations. Mean reward averages finished episodes only, so any run reads low for its first ~40 iterations. That is the likely reason the resumed Spot leg starts near 0 although it loaded the iteration-150 checkpoint (not verified).
+
+### 4.3 MuJoCo scenes (not Isaac)
+
+Two short MuJoCo clips, rendered on the CPU. They show the arms in a different simulator and are here for comparison.
+
+<p align="center"><img src="docs/mujoco_ur3_pick_place.gif" alt="UR3 with a Robotiq gripper picks a red cube and places it on a green mark in MuJoCo" width="48%"/> <img src="docs/mujoco_tidybot_pick_place.gif" alt="TidyBot with a Kinova Gen3 arm picks a cube from a table in MuJoCo" width="48%"/></p>
+
+- UR3 with a Robotiq 2F-85: a trained policy picks the cube and places it on the green mark (one episode, success in 406 steps).
+- TidyBot (Kinova Gen3 on a mobile base): a scripted pick and place with inverse kinematics, no learned policy. The cube ends within a few millimetres of the target.
+- Models come from MuJoCo Menagerie and the UR3 repo; textures are CC0 from Poly Haven. The Kinova Gen3 and Robotiq files keep their original licences.
 
 ## 5. Limits and not done yet
 
