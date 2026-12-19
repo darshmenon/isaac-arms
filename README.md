@@ -30,6 +30,10 @@ Scripted UR10 scenes (pick and place, colour pick, conveyor, dual-arm, stacking,
 | Parallel-jaw gripper on the UR10 | Not working. |
 | Realistic rooms (`HERO_LOOK`) | `room` checked on two scenes; `warehouse` and `office` not checked. |
 
+### How it fits together
+
+![isaac-arms architecture](docs/architecture.svg)
+
 ## 2. Install
 
 Works on Ubuntu 22.04 with an NVIDIA GPU and a recent driver.
@@ -82,6 +86,12 @@ To evaluate a trained arm policy, copy `scripts/eval_policy.py` into `IsaacLab/s
 | UR10 | Four coloured cubes, one after another, each to its own slot (`scripts/ur10_pick_by_color.py`) | All four placed, 0.000 m error at the end of each pick |
 
 **Newer scripted scenes (ideas from my UR3 pick-and-place and rosnav projects): framing checked, no results yet.** `ur10_conveyor_sort.py`, `ur10_dual_arm_sort.py`, `ur10_mobile_pick.py`, `ur10_stack_cubes.py`, `jetbot_planned_nav.py` and `jetbot_fleet_nav.py` are all scripted: the belt, the base motion and the planner are hand-written, not learned, and the navigation planner is a simple A* script, not Nav2. Their first full runs were unusable: the views pointed at empty floor, and in the dual-arm scene both arms sat on top of each other. The views are now aimed from the target position (`scripts/camera_rig.py`) and the arms are placed correctly. Only short runs of 300 to 600 steps have been checked by eye since. The mobile base has visual wheels that roll as it moves, but the base is moved directly, not driven by them. None of these has a finished run or a result number here yet.
+
+#### UR10 in an Isaac RTX room
+
+<p align="center"><img src="docs/ur10_stack_room.gif" alt="UR10 with a suction gripper picking coloured cubes on a table in an Isaac Sim room" width="60%"/></p>
+
+Real Isaac RTX render in NVIDIA's Simple Room (Isaac Sim 4.5 assets, credit NVIDIA). The motion is scripted, with no learning. The run timed out, so the clip is partial: it ends while the arm is still working on the cubes and the stack is not finished.
 
 ### 4.2 Trained arms
 
