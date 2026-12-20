@@ -127,9 +127,9 @@ Two short MuJoCo clips, rendered on the CPU. They show the arms in a different s
 - TidyBot (Kinova Gen3 on a mobile base): a scripted pick and place with inverse kinematics, no learned policy. The cube ends within a few millimetres of the target.
 - Models come from MuJoCo Menagerie and the UR3 repo; textures are CC0 from Poly Haven. The Kinova Gen3 and Robotiq files keep their original licences.
 
-### 4.4 MoveIt 2 with the Franka in Isaac (written, not run yet)
+### 4.4 MoveIt 2 with the Franka in Isaac (in progress)
 
-`scripts/moveit_isaac_bridge/` has the code to plan with MoveIt 2 and have the Franka in Isaac Sim follow the plan through Isaac's ROS 2 bridge: `franka_ros2_scene.py` (clock, joint states, joint commands, RGB-D images), `follow_traj_bridge.py` (joint trajectory and gripper action servers that turn into joint commands), `move_group_exec.launch.py`, `run_motion.py` and `run_isaac_side.sh`. **None of it has run against Isaac yet.** The MoveIt planning itself ran on its own (`scripts/moveit_panda/`).
+`scripts/moveit_isaac_bridge/` has the code to plan with MoveIt 2 and have the Franka in Isaac Sim follow the plan through Isaac's ROS 2 bridge: `franka_ros2_scene.py` (clock, joint states, joint commands, RGB-D images), `follow_traj_bridge.py` (joint trajectory and gripper action servers that turn into joint commands), `move_group_exec.launch.py`, `run_motion.py` and `run_isaac_side.sh`. The MoveIt planning on its own is in `scripts/moveit_panda/`. Results with Isaac will be added here.
 
 ## 5. Limits and not done yet
 
